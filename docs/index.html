@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>VPA · Governança de IA</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <b class="logo">VPA<span>.</span></b
+      ><span class="brand">VER, PESAR, AGIR</span
+      ><small>AI GOVERNANCE TOOLKIT</small>
+    </div>
+  </header>
+  <main>
+    <div class="line">
+      <div>
+        <small>GOVERNANÇA DE IA &nbsp; / &nbsp; VISÃO GERAL</small>
+        <h1>Inventário de sistemas</h1>
+      </div>
+      <button class="primary" onclick="edit()">＋ Novo sistema</button>
+    </div>
+    <div id="info"></div>
+    <section id="stats"></section>
+    <div class="line">
+      <input
+        type="search"
+        aria-label="Buscar sistemas"
+        placeholder="Buscar sistema ou responsável"
+        id="query"
+        oninput="render()"
+      /><select id="filter" aria-label="Prioridade" onchange="render()">
+        <option value="">Todas as prioridades</option>
+        <option>Alta</option>
+        <option>Média</option>
+        <option>Baixa</option></select
+      ><button onclick="xlsx()">Excel</button
+      ><button onclick="report()">Salvar PDF</button>
+    </div>
+    <div id="list"></div>
+    <div class="line foot">
+      <button onclick="backup()">Baixar backup</button
+      ><button onclick="el('file').click()">Importar JSON</button
+      ><input type="file" accept=".json" id="file" hidden /><button
+        id="demo"
+      ></button>
+    </div>
+    <p>
+      Dados locais neste navegador. Faça backup antes de trocar de dispositivo.
+      Evite dados pessoais e confidenciais.
+    </p>
+    <details>
+      <summary>Como a prioridade de revisão é calculada?</summary>
+      <p>
+        Regra experimental desta implementação, sujeita à validação da autora.
+        Somamos seis notas de 0 a 2. Baixa de 0 a 3, média de 4 a 7 e alta de 8
+        a 12. Nota 2 em decisão, dados, reversibilidade ou grupos eleva a
+        prioridade para alta. A decisão cabe à pessoa responsável. A triagem não
+        determina conformidade legal.
+      </p>
+    </details>
+    <footer>
+      VPA &nbsp; / &nbsp; Christianne Pimenta &nbsp; · &nbsp; v0.1.0
+    </footer>
+  </main>
+  <dialog id="modal">
+    <form id="form">
+      <div class="line">
+        <h2 id="title"></h2>
+        <button type="button" onclick="el('modal').close()">Fechar</button>
+      </div>
+      <nav id="steps"></nav>
+      <div id="fields"></div>
+      <div id="result"></div>
+      <div class="line">
+        <button type="button" id="remove">Excluir</button
+        ><button type="button" id="back">Voltar</button
+        ><button type="button" id="next">Avançar →</button
+        ><button class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <article id="print"></article>
+  <script src="model.js"></script>
+  <script src="fflate.js"></script>
+  <script src="app.js"></script>
+</html>
